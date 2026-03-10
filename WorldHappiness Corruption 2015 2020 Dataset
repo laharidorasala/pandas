@@ -1,0 +1,105 @@
+website for csv file:https://www.kaggle.com/datasets/eliasturk/world-happiness-based-on-cpi-20152020
+
+python --version
+import pandas as pd
+
+## Load the dataset using pandas.
+data=pd.read_csv("filepath.csv")
+ df=pd.DataFrame(data)
+ df
+df.info()
+
+Display the first 10 rows of the dataset.
+df.head(10)
+
+Display the last 5 rows.
+df.tail(5)
+
+Show the shape of the dataset.
+df.shape()
+
+List all column names.
+list(df.columns)
+
+Check the data types of each column.
+print(df.dtypes)
+
+Find the number of missing values in each column.
+ df.isnull().sum()
+
+Display basic statistics of the dataset.
+df.describe()
+
+Select only the columns:
+Country
+happiness_score
+Year
+df[['Country', 'happiness_score', 'Year']]
+
+🟡 Intermediate Pandas Questions
+Find the country with the highest happiness score.
+df.loc[df['happiness_score'].idxmax(), ['Country','happiness_score']]
+
+Find the country with the lowest happiness score.
+df.loc[df['happiness_score'].idxmin(), ['Country','happiness_score']]
+
+Show the top 10 happiest countries.
+df.head(10),'Country'
+
+Show the average happiness score by continent.
+df.groupby('continent')['happiness_score'].mean()
+
+Find the average GDP per capita by year.
+df.groupby('Year')['gdp_per_capita'].mean()
+
+Find all countries with happiness_score > 7.
+df.loc[df['happiness_score'] > 7, 'Country']
+
+Find countries where:
+government_trust > 0.4
+ df.loc[df['government_trust']>0.4, 'Country']
+
+Count how many countries belong to each continent.
+ df['continent'].value_counts()
+
+Find the top 5 countries with highest GDP per capita.
+df.nlargest(5, 'gdp_per_capita')[['Country','gdp_per_capita']]
+
+Find the correlation between happiness_score and GDP per capita.
+df['happiness_score'].corr(df['gdp_per_capita'])
+
+Which continent has the highest average happiness score?
+df.groupby('continent')['happiness_score'].mean().idxmax()
+
+Find the country with the highest government trust.
+df.loc[df['government_trust'].idxmax(), 'Country']
+
+Find the average corruption perception (cpi_score) per continent.
+df.groupby('continent')['cpi_score'].mean()
+
+Show countries where corruption score < 40.
+  df.loc[df['cpi_score'] < 40, 'Country']
+
+Find top 10 countries with highest freedom score.
+df.nlargest(10, 'freedom')[['Country', 'freedom']]
+
+Does GDP affect happiness score?
+Yes — based on your dataset, GDP per capita does affect the happiness score.
+df['happiness_score'].corr(df['gdp_per_capita'])
+result:0.7932671770333463
+Since 0.79 is close to 1, GDP and happiness have a strong positive correlation.
+Yes, GDP per capita appears to significantly influence happiness score in the dataset.
+
+Which year had the highest global happiness average?
+df.groupby('Year')['happiness_score'].mean().idxmax()
+
+Which continent is the happiest overall?
+ df.groupby('continent')['happiness_score'].mean().idxmax()
+
+Which country improved happiness the most from 2015–2020?
+change = df[df['Year'].isin([2015, 2020])].pivot(index='Country', columns='Year', values='happiness_score')
+change['increase'] = change[2020] - change[2015]
+change['increase'].idxmax()
+
+Find top 5 least corrupt countries (highest CPI score).
+df.nlargest(5, 'cpi_score')[['Country','cpi_score']]
